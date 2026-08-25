@@ -1,0 +1,141 @@
+What is SRP?
+
+Single Responsibility Principle:
+
+A class should have one responsibility and therefore one reason to change.
+
+The important part is "reason to change."
+
+It does not mean:
+
+"A class can contain only one method."
+
+That's a common misunderstanding.
+
+
+
+Bad design
+
+Imagine:
+
+class OrderService {
+
+    public void createOrder(Order order) {
+        // create order
+    }
+
+    public void calculatePrice(Order order) {
+        // calculate price
+    }
+
+    public void sendEmail(Order order) {
+        // send email
+    }
+
+    public void generateInvoice(Order order) {
+        // generate PDF
+    }
+
+    public void saveToDatabase(Order order) {
+        // database logic
+    }
+}
+
+This class has many responsibilities:
+
+OrderService
+ ├── Order business logic
+ ├── Price calculation
+ ├── Email
+ ├── Invoice generation
+ └── Database persistence
+
+Now think about the reasons this class might change:
+
+Pricing requirement changes
+        ↓
+OrderService changes
+
+Email provider changes
+        ↓
+OrderService changes
+
+Invoice format changes
+        ↓
+OrderService changes
+
+Database changes
+        ↓
+OrderService changes
+
+That's a violation of SRP.
+
+✅ Better design
+
+Separate responsibilities:
+
+class OrderService {
+    private final PricingService pricingService;
+    private final OrderRepository orderRepository;
+}
+class PricingService {
+    public BigDecimal calculatePrice(Order order) {
+        // pricing logic
+    }
+}
+class InvoiceService {
+    public Invoice generate(Order order) {
+        // invoice logic
+    }
+}
+class NotificationService {
+    public void sendOrderConfirmation(Order order) {
+        // email/SMS/push
+    }
+}
+
+Now:
+
+OrderService
+     ↓
+Business orchestration
+
+PricingService
+     ↓
+Pricing responsibility
+
+InvoiceService
+     ↓
+Invoice responsibility
+
+NotificationService
+     ↓
+Notification responsibility
+
+Much cleaner.
+
+🏗️ Backend example
+
+Suppose your company changes email provider:
+
+SendGrid → AWS SES
+
+With bad design:
+
+OrderService
+     ↓
+email implementation
+
+You modify OrderService.
+
+With better design:
+
+OrderService
+     ↓
+NotificationService
+     ↓
+EmailProvider
+
+Only the notification-related implementation needs to change.
+
+This is where SRP connects naturally with the abstraction + DI concepts we already learned.

@@ -1,0 +1,124 @@
+LLD — Builder Pattern
+
+Don't worry about the other seven topics yet.
+
+Definition
+
+Builder Pattern is used to construct complex objects step-by-step,
+especially when an object has many optional parameters.
+
+
+JPA
+Hibernate
+Spring Data JPA
+
+
+. JPA
+
+JPA = Java Persistence API.
+
+JPA is a specification, not an implementation.
+
+It defines how Java objects can be mapped to relational database tables.
+
+Hibernate
+
+Hibernate is an implementation of JPA.
+
+It actually performs the ORM work.
+
+
+
+
+Spring Data JPA
+
+Spring Data JPA is a Spring abstraction that makes working with JPA much easier.
+
+Instead of writing a lot of DAO code:
+
+JPA tells us WHAT.
+Hibernate does HOW.
+Spring Data JPA makes it easier to us
+
+
+SOLID — DIP
+Definition
+
+Dependency Inversion Principle says high-level modules should
+ not depend directly on low-level concrete implementations.
+  Both should depend on abstractions.
+
+
+Why do we override equals() and hashCode() together?
+
+Say:
+
+"HashMap uses hashCode() to determine the bucket and equals() to
+ determine whether the keys are actually equal.
+ If two objects are equal according to equals(),
+ they must have the same hash code. Therefore, when we override
+equals(), we should override hashCode() consistently.
+
+hashCode() → locate bucket
+equals()   → identify matching key
+
+
+HashMap stores key-value pairs.
+It uses the key's hashCode() to locate a bucket and equals()
+to identify the exact key. Average get, put, and
+ remove operations are O(1) with good hash distribution.
+  Hash collisions are handled internally,
+  and heavily collided buckets may be treeified in modern Java.
+  Keys should ideally be immutable.
+
+
+  API Gateway.
+
+
+  What is an API Gateway?
+
+  An API Gateway is a single entry point between clients and backend services.
+
+
+  Load Balancer
+
+  Main responsibility:
+
+  Distribute traffic across multiple instances.
+
+
+  Next: Database — Isolation Levels
+
+  We'll do only Isolation Levels now.
+
+  Why do we need isolation?
+
+  Imagine two transactions running at the same time:
+
+  Transaction A              Transaction B
+       |                          |
+       |------ Database ----------|
+
+  If they access/update the same data simultaneously, one transaction might see changes made by another transaction at an inappropriate time.
+
+  Isolation defines how much one transaction is separated from other concurrent transactions.
+
+  The 4 standard isolation levels
+
+  From weakest to strongest:
+
+  READ UNCOMMITTED
+         ↓
+  READ COMMITTED
+         ↓
+  REPEATABLE READ
+         ↓
+  SERIALIZABLE
+  READ UNCOMMITTED → dirty reads possible
+  READ COMMITTED   → prevents dirty reads
+  REPEATABLE READ  → prevents non-repeatable reads
+  SERIALIZABLE     → strongest isolation
+
+
+
+
